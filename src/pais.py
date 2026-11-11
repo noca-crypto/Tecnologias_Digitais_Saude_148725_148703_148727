@@ -1,7 +1,7 @@
-# # Dicionário que associa o nome de cada país ao respetivo código ISO de 2 letras, 
+# {} são parêntesis usadas num dicionário que associa o nome de cada país ao seu respetivo código ISO de 2 letras,através do : 
 # usado para padronizar dados, facilitar pesquisas e associar metas de saúde na plataforma.
 
-countries = {
+paises_1= {
     "Afghanistan": "AF",
     "Albania": "AL",
     "Algeria": "DZ",
@@ -198,3 +198,7 @@ countries = {
     "Zimbabwe": "ZW"
 }
 
+for index, i in enumerate(paises_1, start=1): #à variável index é atribuida os numeros da lista
+    #, e i é cada um dos países dentro da lista por ordem- enumerate apenas enumera para que seja
+    #possível atribuir a variável index. SÓ PERCORRE OS NOMES CHAVE (o dos países)
+    print(f"{index}. {i}")
