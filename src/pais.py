@@ -1,4 +1,6 @@
-#
+# # Dicionário que associa o nome de cada país ao respetivo código ISO de 2 letras, 
+# usado para padronizar dados, facilitar pesquisas e associar metas de saúde na plataforma.
+
 countries = {
     "Afghanistan": "AF",
     "Albania": "AL",
