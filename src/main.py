@@ -1,5 +1,5 @@
 #aqui é o menu do programa
-def mostrar_menu():
+def main():
 
     valido= True
 
@@ -51,6 +51,7 @@ def mostrar_menu():
     print("-" * tracos)
 
     return
+main()
 
-mostrar_menu()
+
 
