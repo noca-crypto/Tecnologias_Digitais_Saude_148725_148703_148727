@@ -1,12 +1,12 @@
 #RF5- criar meta saúde
 #RF6 - Listar a meta
+
 from meta import Meta
 
 class Gestor:
     def __init__(self):
         self.lista_paises=[]
         self.lista_metas=[] 
-
 
     def criar_meta(self):
        
@@ -24,21 +24,38 @@ class Gestor:
         while valido:
             try:
                 print("""
-        Escolha o indicador:
-        1. Esperança de vida:
-        2. Despesas
-        3. Médicos """)
+Escolha o indicador:
+    1. Esperança de vida:
+    2. Despesas
+    3. Médicos """)
                 opcao=int(input("Escolha um número de acordo com a opção que pretende aceder: "))
                 if opcao==1:
-
+                    indicador="Esperança de vida"
+                    valido=False
 
                 elif opcao==2:
+                    indicador="Despesa"
+                    valido=False
 
 
                 elif opcao==3:
+                    indicador="Médicos"
+                    valido=False
 
                 else:
                     print("Escolha uma opção válida!")
-                    
+                    #como o ciclo repete não metemos valido=False aqui
+
             except ValueError:
                 print("ERRO Insira um número válido!")
+
+        #pedir o valor aqui
+        valido=True
+        while valido:
+            try:
+                valor_objetivo=float(input("Insira o valor objetivo: "))
+                valido=False
+            except ValueError:
+                print("Insira um valor válido!")
+
+
