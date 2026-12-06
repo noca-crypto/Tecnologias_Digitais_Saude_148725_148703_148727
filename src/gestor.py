@@ -1,5 +1,7 @@
-#RF5- criar meta saúde
-#RF6 - Listar a meta
+#RF5- criar meta saúde - pedir ao utilizador nome, indicador, relação e valor
+# e guardar na lista criada anteriormente
+#chamada self.lista_metas, está em meta.py
+#RF6 - Listar a meta, mostrar todas as metas criadas
 
 from meta import Meta
 
