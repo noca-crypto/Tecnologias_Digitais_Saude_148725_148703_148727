@@ -7,20 +7,17 @@ from meta import Meta
 
 class Gestor:
     def __init__(self):
-        self.lista_paises=[]
-        self.lista_metas=[] 
+        self.lista_paises=[] #as listas de países 
+        self.lista_metas=[]  #são as listas que depois serão mostradas
 
     def criar_meta(self):
        
+        print("---Criação de uma meta de saúde---")
 
-        print("Criação de uma meta de saúde")
-
-
-        nome=input("Nome/Código: ")
+        nome=input("Nome/Código do país: ")
         while nome=="": #ciclo que não deixa não preencher
             print("Não pode estar vazio!")
             nome=input("Nome/Código: ")
-
 
         valido=True
         while valido:
@@ -30,6 +27,7 @@ Escolha o indicador:
     1. Esperança de vida:
     2. Despesas
     3. Médicos """)
+                
                 opcao=int(input("Escolha um número de acordo com a opção que pretende aceder: "))
                 if opcao==1:
                     indicador="Esperança de vida"
@@ -38,7 +36,6 @@ Escolha o indicador:
                 elif opcao==2:
                     indicador="Despesa"
                     valido=False
-
 
                 elif opcao==3:
                     indicador="Médicos"
