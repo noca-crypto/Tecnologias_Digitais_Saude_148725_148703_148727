@@ -4,7 +4,7 @@
 #RF6 - Listar a meta, mostrar todas as metas criadas
 
 from meta import Meta
-
+# Responsável por representar e gerir os dados de cada meta criada pelo utlizador
 class Gestor:
     def __init__(self):
         self.lista_paises=[] #as listas de países 
@@ -48,11 +48,21 @@ Escolha o indicador:
             except ValueError:
                 print("ERRO Insira um número válido!")
 
-        #pedir o valor aqui
+        #pedir o valor aqui, para ver a meta e comparar com os ccv- 
+        #A relação entre o indicador e o valor objeivo
+        #(maior, menor, igual, maior ou igual e menor ou igual)
+
         valido=True
         while valido:
             try:
-                valor_objetivo=float(input("Insira o valor objetivo: "))
+                valor_objetivo=float(input("Insira o valor objetivo para a meta: "))
+                if valor_objetivo<
+
+                elif valor_objetivo>
+
+                elif valor_objetivo=
+
+
                 valido=False
             except ValueError:
                 print("Insira um valor válido!")
