@@ -52,6 +52,7 @@ Escolha o indicador:
         #A relação entre o indicador e o valor objeivo
         #(maior, menor, igual, maior ou igual e menor ou igual)
 
+
         valido=True
         while valido:
             try:

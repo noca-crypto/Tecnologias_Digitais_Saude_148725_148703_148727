@@ -27,11 +27,28 @@ def main():
             print("-" * tracos) #separador
             escolha=int(input("Escolha uma opção: "))
 
-            if 1<=escolha<=9:
-                print("Opção em desenvolvimento!")
-                input("Pressiona ENTER para regressar ao menu:") #input sem nada espera até que o utilizador clique em enter para retornar à ação que neste caso volta ao inicio do ciclo
-            elif escolha==10:
+            if escolha==1: #carregar datasets
+
+            elif escolha==2: #listar países
+
+            elif escolha==3: #consultar indicadores de um país
+
+            elif escolha==4: #comparar indicadores
+
+            elif escolha==5: #criar meta de saúde
+
+            elif escolha==6: #listar as metas
+
+            elif escolha==7: #editar meta
+
+            elif escolha==8: #apagar meta
+
+            elif escolha==9: #vizualizar paises que cumprem a meta
+
+            elif escolha ==10: #sair
+                
                 valido=False
+            
             else:
                 print("Opção não existe!")
                 print("Pressiona ENTER para regressar ao menu:")
@@ -51,6 +68,7 @@ def main():
     print("-" * tracos)
 
     return
+
 main()
 
 
