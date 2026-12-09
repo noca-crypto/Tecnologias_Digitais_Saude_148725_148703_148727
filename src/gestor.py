@@ -100,3 +100,15 @@ Escolha a relação entre o indicador e o objetivo:
         espaco=input("Precione enter para continuar")
 
 
+    def apagar_meta (self):
+        verificar=len(self.lista_metas)
+        if verificar==0:
+            print("Não há nenhuma meta")
+        else:
+            print("As metas são: ")
+            print(self.lista_metas)
+            remover=input("Que meta deseja remover? ")
+            if remover in self.lista_metas:
+                self.lista_metas.remove(remover)
+            else:
+                print("A meta não existe!")
