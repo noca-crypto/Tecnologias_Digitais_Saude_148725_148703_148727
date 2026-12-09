@@ -33,7 +33,7 @@ class Meta:
 
     def set_valor_objetivo(self, valor_objetivo):
         try:
-            self.valor_objetivo=float(valor_objetivo) #para ser número décimal e der erro se não for
+            self.valor_objetivo=float(valor_objetivo) #para ser número décimal e der erro se não for número
         except ValueError:
             print("Insere um valor válido")
 
@@ -47,9 +47,9 @@ class Meta:
             print("Relação inválida!")
 
     def __str__(self):
-        
+
         return f"""
 Meta: {self.nome}
-Indicador: {self.nome}
+Indicador: {self.indicador}
 Condição: {self.relacao} {self.valor_objetivo} """
 

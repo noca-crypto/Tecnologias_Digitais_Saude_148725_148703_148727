@@ -1,5 +1,8 @@
 #aqui é o menu do programa
+from gestor import Gestor
+
 def main():
+    gestor=Gestor() #os elifs só funcionam se chamar o gestor primeirpo
 
     valido= True
 
@@ -28,22 +31,31 @@ def main():
             escolha=int(input("Escolha uma opção: "))
 
             if escolha==1: #carregar datasets
+                continue
 
             elif escolha==2: #listar países
+                continue
 
             elif escolha==3: #consultar indicadores de um país
+                continue
 
             elif escolha==4: #comparar indicadores
+                continue
 
             elif escolha==5: #criar meta de saúde
+                gestor.criar_meta()
 
             elif escolha==6: #listar as metas
+                gestor.listar_meta()
 
             elif escolha==7: #editar meta
+                gestor.editar_meta()
 
             elif escolha==8: #apagar meta
+                gestor.apagar_meta()
 
             elif escolha==9: #vizualizar paises que cumprem a meta
+                continue
 
             elif escolha ==10: #sair
                 

@@ -5,6 +5,7 @@
 
 from meta import Meta
 # Responsável por representar e gerir os dados de cada meta criada pelo utlizador
+
 class Gestor:
     def __init__(self):
         self.lista_paises=[] #as listas de países 
@@ -56,16 +57,46 @@ Escolha o indicador:
         valido=True
         while valido:
             try:
-                valor_objetivo=float(input("Insira o valor objetivo para a meta: "))
-                if valor_objetivo<
+                print(""" 
+Escolha a relação entre o indicador e o objetivo:
+1. Maior
+2. Menor
+3. Igual
+4. Maior ou igual
+5. Menor ou igual""")
+                opcao=int(input("Insira o valor objetivo para a meta: "))
+                if opcao==1:
+                    relacao="maior"
 
-                elif valor_objetivo>
+                elif opcao==2:
+                    relacao="menor"
 
-                elif valor_objetivo=
+                elif opcao==3:
+                    relacao="igual"
 
+                elif opcao==4:
+                    relacao="maior ou igual"
+                    
 
-                valido=False
+                elif opcao==5:
+                    relacao="menor ou igual"
+                    
+                else:
+                    print("Escolha uma opção válida")
+
+                valor_objetivo=float(input("Insira o valor do objetivo: "))
+                if valor_objetivo<=0:
+                    print("Não pode ser negativo nem 0")
+                else:
+                    valido=False
+
             except ValueError:
                 print("Insira um valor válido!")
+
+#criar a meta
+        nova_meta=Meta(nome, indicador, valor_objetivo, relacao)
+        self.lista_metas.append(nova_meta)
+        print("Meta criada")
+        espaco=input("Precione enter para continuar")
 
 
