@@ -1,6 +1,6 @@
 #RF5- criar meta saúde - pedir ao utilizador nome, indicador, relação e valor
 # e guardar na lista criada anteriormente
-#chamada self.lista_metas, está em meta.py
+#chamar o self.lista_metas, está em meta.py
 #RF6 - Listar a meta, mostrar todas as metas criadas
 
 from meta import Meta
@@ -104,11 +104,57 @@ Escolha a relação entre o indicador e o objetivo:
         verificar=len(self.lista_metas)
         if verificar==0:
             print("Não há nenhuma meta")
+            enter=input("Precione enter para continuar")
+            return #sai daqui e volta ao menu
         else:
-            print("As metas são: ")
-            print(self.lista_metas)
-            remover=input("Que meta deseja remover? ")
-            if remover in self.lista_metas:
-                self.lista_metas.remove(remover)
-            else:
-                print("A meta não existe!")
+            
+                print("As metas são: ")
+                for i in self.lista_metas:
+                    print(i)
+
+                remover=input("Que meta deseja remover? ")
+                
+
+                if remover in self.lista_metas:
+                    self.lista_metas.remove(remover)
+                    print("Meta removida")
+                    enter=input("Precione enter para continuar")
+                    return
+                else:
+                    print("A meta não existe!")
+                    enter=input("Precione enter para continuar")
+                    return
+
+    def comprir_meta(self):
+        nome=input("Insira o nome da meta: ")
+        valor=float(input("Insira o valor para comparar: "))
+
+        for meta in self.lista_metas: #verifica as metas 1 a 1
+            if meta.get_nome()==nome: #verifica se o nome está de acordo com o nome dado na variável aqui em cima
+                objetivo= float(meta.get_valor_objetivo()) #busca o valor no getter da meta e torna-o e decimal
+                relacao = meta.get_relacao() #busca a relação chamando pelo seu nome e atribuir lhe variável
+
+                if relacao == "maior":
+                    cumprida = valor > objetivo
+                    print("Meta cumprida!")
+
+                elif relacao == "menor":
+                    cumprida = valor < objetivo
+                    print("Meta não cumprida!") 
+
+                elif relacao == "menor ou igual":
+                    cumprida = valor <= objetivo
+                    print("Meta cumprida")
+
+                elif relacao == "maior ou igual":
+                    cumprida = valor >= objetivo
+                    print("Meta cumprida")
+
+                elif relacao =="igual":
+                    cumprida = valor == objetivo
+                    print("Meta cumprida")
+                else:
+                    print("Relação inválida!")
+
+
+

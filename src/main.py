@@ -55,7 +55,7 @@ def main():
                 gestor.apagar_meta()
 
             elif escolha==9: #vizualizar paises que cumprem a meta
-                continue
+                gestor.comprir_meta()
 
             elif escolha ==10: #sair
                 
