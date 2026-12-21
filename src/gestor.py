@@ -2,10 +2,7 @@
 # e guardar na lista criada anteriormente
 #chamar o self.lista_metas, está em meta.py
 #RF6 - Listar a meta, mostrar todas as metas criadas
-
 from meta import Meta
-# Responsável por representar e gerir os dados de cada meta criada pelo utlizador
-
 class Gestor:
     def __init__(self):
         self.lista_paises=[] #as listas de países 
@@ -14,6 +11,7 @@ class Gestor:
     def criar_meta(self):
        
         print("---Criação de uma meta de saúde---")
+        print("nota: O nome do país serve como nome da meta")
 
         nome=input("Nome/Código do país: ")
         while nome=="": #ciclo que não deixa não preencher
@@ -44,15 +42,13 @@ Escolha o indicador:
 
                 else:
                     print("Escolha uma opção válida!")
-                    #como o ciclo repete não metemos valido=False aqui
-
+                    continue
+                    
             except ValueError:
                 print("ERRO Insira um número válido!")
-
-        #pedir o valor aqui, para ver a meta e comparar com os ccv- 
+ 
         #A relação entre o indicador e o valor objeivo
         #(maior, menor, igual, maior ou igual e menor ou igual)
-
 
         valido=True
         while valido:
@@ -83,6 +79,7 @@ Escolha a relação entre o indicador e o objetivo:
                     
                 else:
                     print("Escolha uma opção válida")
+                    continue
 
                 valor_objetivo=float(input("Insira o valor do objetivo: "))
                 if valor_objetivo<=0:
@@ -104,7 +101,7 @@ Escolha a relação entre o indicador e o objetivo:
         verificar=len(self.lista_metas)
         if verificar==0:
             print("Não há nenhuma meta")
-            enter=input("Precione enter para continuar")
+            input("Precione enter para continuar")
             return #sai daqui e volta ao menu
         else:
             
@@ -114,14 +111,14 @@ Escolha a relação entre o indicador e o objetivo:
 
                 remover=input("Que meta deseja remover? ")
                 for i in self.lista_metas:
-                    if remover in self.lista_metas:
-                        i.self.lista_metas.remove(remover)
+                    if i.get_nome()==remover:
+                        self.lista_metas.remove(i)
                         print("Meta removida")
-                        enter=input("Precione enter para continuar")
+                        input("Precione enter para continuar")
                         return
                 else:
                     print("A meta não existe!")
-                    enter=input("Precione enter para continuar")
+                    input("Precione enter para continuar")
                     return
                 
     def editar_meta(self):
@@ -130,27 +127,33 @@ Escolha a relação entre o indicador e o objetivo:
             print("Erro, não há metas para editar")
             input("Precione enter para continuar ")
             return
-        
-        print(self.lista_metas)
-        mudar=input("Insira o nome da meta deseja editar: ")
         for i in self.lista_metas:
-            if i.get_nome() == mudar :
-                novo_nome=input("Insira o novo nome: ")
-                i.set_nome(novo_nome)
-                novo_indicador=input("Insira o novo indicador: (Esperança de vida/ Despesas/ Médicos) ")
-                i.set_indicador(novo_indicador)
-                novo_valor=input(float("Insira o novo valor: "))
-                i.set_valor_objetivo(novo_valor)
-                nova_relacao=input("Insira a nova relação: ")
-                i.set_relacao(nova_relacao)
-                print("Meta atualizada")
-                print("Novos valores: ")
-                print(self.nome, self.indicador, self.valor_objetivo, self.relacao)
-                return
+            print(i)
+
+        mudar=input("Insira o nome da meta deseja editar: ")
+        try:
+            for i in self.lista_metas:
+                if i.get_nome() == mudar :
+                    novo_nome=input("Insira o novo nome: ")
+                    i.set_nome(novo_nome)
+                    novo_indicador=input("Insira o novo indicador: (Esperança de vida/ Despesas/ Médicos) ")
+                    i.set_indicador(novo_indicador)
+                    novo_valor=float(input("Insira o novo valor: "))
+                    i.set_valor_objetivo(novo_valor)
+                    nova_relacao=input("Insira a nova relação: ")
+                    i.set_relacao(nova_relacao)
+                    print("Meta atualizada")
+                    print("Novos valores: ")
+                    print(i.get_nome(), i.get_indicador(), i.get_valor_objetivo(), i.get_relacao())
+                    return
+        except ValueError:
+            print("Insira um valor válido!")
+
         else:
             print("Erro meta não existe!")
+            return
 
-    def comprir_meta(self):
+    def cumprir_meta(self):
         nome=input("Insira o nome da meta: ")
         valor=float(input("Insira o valor para comparar: "))
 
@@ -161,25 +164,30 @@ Escolha a relação entre o indicador e o objetivo:
 
                 if relacao == "maior":
                     cumprida = valor > objetivo
-                    print("Meta cumprida!")
+                    
 
                 elif relacao == "menor":
                     cumprida = valor < objetivo
-                    print("Meta não cumprida!") 
+                    
 
                 elif relacao == "menor ou igual":
                     cumprida = valor <= objetivo
-                    print("Meta cumprida")
+                    
 
                 elif relacao == "maior ou igual":
                     cumprida = valor >= objetivo
-                    print("Meta cumprida")
+                    
 
                 elif relacao =="igual":
                     cumprida = valor == objetivo
-                    print("Meta cumprida")
+                    
                 else:
                     print("Relação inválida!")
-
-
-
+                    input("Precione enter para continuar ")
+                    return
+                if cumprida:
+                    print("Meta cumprida")
+                else:
+                    print("Meta não cumprida")
+                    input("Precione enter para continuar ")
+                    return
