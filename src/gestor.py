@@ -113,17 +113,35 @@ Escolha a relação entre o indicador e o objetivo:
                     print(i)
 
                 remover=input("Que meta deseja remover? ")
-                
-
-                if remover in self.lista_metas:
-                    self.lista_metas.remove(remover)
-                    print("Meta removida")
-                    enter=input("Precione enter para continuar")
-                    return
+                for i in self.lista_metas:
+                    if remover in self.lista_metas:
+                        i.self.lista_metas.remove(remover)
+                        print("Meta removida")
+                        enter=input("Precione enter para continuar")
+                        return
                 else:
                     print("A meta não existe!")
                     enter=input("Precione enter para continuar")
                     return
+                
+    def editar_meta(self):
+        mudar=input("Insira o nome da meta deseja editar: ")
+        for i in self.lista_metas:
+            if i.get_nome() == mudar :
+                novo_nome=input("Insira o novo nome: ")
+                i.set_nome(novo_nome)
+                novo_indicador=input("Insira o novo indicador: (Esperança de vida/ Despesas/ Médicos) ")
+                i.set_indicador(novo_indicador)
+                novo_valor=input(float("Insira o novo valor: "))
+                i.set_valor_objetivo(novo_valor)
+                nova_relacao=input("Insira a nova relação: ")
+                i.set_relacao(nova_relacao)
+                print("Meta atualizada")
+                print("Novos valores: ")
+                print(self.nome, self.indicador, self.valor_objetivo, self.relacao)
+                return
+        else:
+            print("Erro meta não existe!")
 
     def comprir_meta(self):
         nome=input("Insira o nome da meta: ")

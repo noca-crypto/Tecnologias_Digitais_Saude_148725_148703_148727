@@ -5,7 +5,6 @@ class Meta:
         self.valor_objetivo=valor_objetivo
         self.relacao=relacao
 
-
         #setters e getters para encapsulamento
     def get_nome(self):
         return self.nome
