@@ -21,7 +21,6 @@ class Meta:
         else:
             print("O nome não pode estar vazio")
 
-
     def set_indicador(self, indicador):
         indicadores_validos=["Esperança de vida", "Despesas", "Médicos"] #os indicadores do enunciado
         if indicador in indicadores_validos: #vê se pertence à lista dos indicadores

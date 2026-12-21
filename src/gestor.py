@@ -125,6 +125,13 @@ Escolha a relação entre o indicador e o objetivo:
                     return
                 
     def editar_meta(self):
+        tamanho=len(self.lista_metas)
+        if tamanho==0:
+            print("Erro, não há metas para editar")
+            input("Precione enter para continuar ")
+            return
+        
+        print(self.lista_metas)
         mudar=input("Insira o nome da meta deseja editar: ")
         for i in self.lista_metas:
             if i.get_nome() == mudar :
