@@ -4,9 +4,9 @@ class Pais:
     def __init__(self, nome, codigo):
         self.nome = nome              # nome do país (ex.: "Portugal").
         self.codigo = codigo          # código do país (ex.: "PRT").
-        self.esperanca_vida = {}       # dicionário {ano: esperança de vida}.
-        self.despesa = {}              # dicionário {ano: despesa em saúde}.
-        self.medicos = {}              # dicionário {ano: médicos por 1000 habitantes}.
+        self.esperanca_vida = {}       # Dicionário vazio que associa cada ano ao valor da esperança de vida.
+        self.despesa = {}              # Dicionário vazio que associa cada ano ao valor da despesa em saúde per capita.
+        self.medicos = {}              # Dicionário vazio que associa cada ano ao número de médicos por 1000 habitantes.
 
 
     # ----- getters (ler os atributos) -----
