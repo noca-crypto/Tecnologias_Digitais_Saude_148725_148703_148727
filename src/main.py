@@ -2,7 +2,7 @@
 from gestor import Gestor
 
 def main():
-    gestor=Gestor() #os elifs só funcionam se chamar o gestor primeirpo
+    gestor=Gestor() #os elifs só funcionam se chamar o gestor primeiro
 
     valido= True
 
