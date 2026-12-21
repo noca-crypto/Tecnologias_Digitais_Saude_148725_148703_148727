@@ -1,3 +1,6 @@
+import csv  # Importa o módulo que permite ler ficheiros CSV.
+from pais import Pais  # Importa a classe Pais do ficheiro pais.py.
+
 class GestorDados:
 
     # Construtor: inicializa o caminho da pasta dos datasets.
