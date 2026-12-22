@@ -1,4 +1,4 @@
-#Feito por: Inês Ribeiro, Natacha, Victória Mangueira para a o projeto da unidade curricular de Fundamentos de Programação 
+#Feito por: Inês Ribeiro, Natacha, Victória Mangueira para o projeto da unidade curricular de Fundamentos de Programação 
 Licenciatura em Tecnologias Digitais e Saúde - 1º ano
 
 #!!! Link para o repositório GitHub!!!

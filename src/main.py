@@ -5,7 +5,7 @@ from gestorDados import GestorDados
 
 def main():
     gestor=Gestor() #os elifs só funcionam se chamar o gestor primeiro
-    gestor_dados=GestorDados("Ficheiros/data/")
+    gestor_dados=GestorDados("data/")
 
     valido= True
 
@@ -59,7 +59,16 @@ def main():
                 gestor.apagar_meta()
 
             elif escolha==9: #vizualizar paises que cumprem a meta
-                gestor.cumprir_meta()
+                print("""
+1. Países num ano
+2. Anos de um pais""")
+                escolha=int(input("Escola uma opção: "))
+                if escolha==1:
+                    gestor.cumprir_meta()
+                elif escolha==2:
+                    gestor.anos_cumprem_meta()
+                else:
+                    print("Opção inválida")
 
             elif escolha ==10: #sair
                 

@@ -60,7 +60,7 @@ Escolha a relação entre o indicador e o objetivo:
 3. Igual
 4. Maior ou igual
 5. Menor ou igual""")
-                opcao=int(input("Insira o valor objetivo para a meta: "))
+                opcao=int(input("Insira o número acima para a meta: "))
                 if opcao==1:
                     relacao="maior"
 
@@ -201,10 +201,8 @@ Escolha a relação entre o indicador e o objetivo:
                             input("Precione enter para continuar ")
                             return
                         if cumprida:
-                            print("Meta cumprida")
                             print(pais, valor)
-                        else:
-                            print("Meta não cumprida")
+                        
                 input("Precione enter para continuar ")
                 return
     def anos_cumprem_meta(self):
