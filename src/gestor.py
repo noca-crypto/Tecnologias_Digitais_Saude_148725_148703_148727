@@ -191,3 +191,78 @@ Escolha a relação entre o indicador e o objetivo:
                     print("Meta não cumprida")
                     input("Precione enter para continuar ")
                     return
+
+
+    def consultar_indicadores(self): #méodo para consultar os indicadores de um país
+        print(" Consulta de indicadores ")
+        nome = input("Introduza o nome do país: ") 
+        #estamos a criar um método que pede ao utilizador o nome do país para consultar os indicadores
+
+        encontrado = None
+        for pais in self.lista_paises:  #percorre os países da lista um a um
+            if pais.get_nome().lower() == nome.lower(): #transforma as letras em minúsculas para conseguir comparar os dois sem distinguir maiúsculas de minúsculas 
+                encontrado = pais #guarda o país encontrado na variável encontrado
+                break
+        if encontrado is None:
+            print("País não encontrado!")
+            return
+        #se não encontrou o país, imprime a mensagem e sai da função
+
+        ano = int(input("Introduza o ano: ")) #transforma aquilo que o utilizador introduz em um número inteiro
+        esperanca = encontrado.get_valor("esperanca_vida", ano)
+        despesa = encontrado.get_valor("despesa", ano)
+        medicos = encontrado.get_valor("medicos", ano)
+         #estamos a ir buscar às listas os valores dos indicadores do país encontrado para o ano introduzido
+            
+        nome_pais = encontrado.get_nome()
+
+        print("\n  Resultados da consulta de indicadores para o país" )
+
+        print("O país selecionado foi:", nome_pais)
+        print("O ano selecionado foi:", ano)
+
+        print("A esperança de vida é:", esperanca)
+        print("A despesa em saúde é:", despesa)
+        print("O número de médicos por 1000 habitantes é:", medicos)
+        #apresenta os resultados da consulta de indicadores para o país selecionado e o ano selecionado, mostrando a esperança de vida, a despesa em saúde e o número de médicos por 1000 habitantes.
+    
+    def comparar_paises(self): #método para comparar os indicadores de dois países
+        print("\n Comparação de indicadores entre países ")
+        nome1 = input("Introduza o primeiro país: ")
+        nome2 = input("Introduza o segundo país: ")
+
+        pais1 = None
+        pais2 = None
+        for pais in self.lista_paises: #percorre os países da lista um a um
+            if pais.get_nome().lower() == nome1.lower():  #transforma as letras em minúsculas para conseguir comparar os dois sem distinguir maiúsculas de minúsculas 
+                pais1 = pais
+            elif pais.get_nome().lower() == nome2.lower():
+                pais2 = pais
+
+        if pais1 is None:  #verifica se o país1 foi encontrado, se não foi encontrado imprime a mensagem e sai da função
+            print("O primeiro país não foi encontrado!")
+            return
+        if pais2 is None:
+            print("O segundo país não foi encontrado!")
+            return
+        ano = int(input("Introduza o ano que pretende comparar: ")) #pergunta ao utilizador o ano que pretende comparar os indicadores dos dois países
+        esperanca1 = pais1.get_valor("esperanca_vida", ano)
+        despesa1 = pais1.get_valor("despesa", ano)
+        medicos1 = pais1.get_valor("medicos", ano)  #estamos a ir buscar às listas os valores dos indicadores do país 1 para o ano introduzido
+
+        esperanca2 = pais2.get_valor("esperanca_vida", ano)
+        despesa2 = pais2.get_valor("despesa", ano)
+        medicos2 = pais2.get_valor("medicos", ano)  #estamos a ir buscar às listas os valores dos indicadores do país 2 para o ano introduzido
+               
+        print("\n Resultados da comparação de indicadores entre países ")
+        print("Ano:", ano)
+
+        print("\nPrimeiro país:", pais1.get_nome())
+        print("Esperança de vida:", esperanca1)
+        print("Despesa em saúde:", despesa1)
+        print("Médicos por 1000 habitantes:", medicos1)
+
+        print("\nSegundo país:", pais2.get_nome())
+        print("Esperança de vida:", esperanca2)
+        print("Despesa em saúde:", despesa2)
+        print("Médicos por 1000 habitantes:", medicos2) # apresenta separadamente, para uma melhor visualização dos resultados da comparação de indicadores entre os dois países

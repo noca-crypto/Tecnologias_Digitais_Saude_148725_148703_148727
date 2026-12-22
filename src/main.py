@@ -39,10 +39,10 @@ def main():
                 gestor_dados.listar_paises()
                 
             elif escolha==3: #consultar indicadores de um país
-                continue
+                gestor.consultar_indicadores()
 
             elif escolha==4: #comparar indicadores
-                continue
+                gestor.comparar_paises()
 
             elif escolha==5: #criar meta de saúde
                 gestor.criar_meta()
