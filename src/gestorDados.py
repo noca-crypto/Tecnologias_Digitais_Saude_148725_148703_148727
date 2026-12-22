@@ -1,6 +1,5 @@
 import csv  # Importa o módulo que permite ler ficheiros CSV.
 from pais import Pais  # Importa a classe Pais do ficheiro pais.py.
-import os
 
 class GestorDados:
 
@@ -23,41 +22,63 @@ class GestorDados:
     def ler_ficheiro(self, nome_ficheiro, indicador, paises):
 
         caminho = self.pasta + nome_ficheiro
-        registos = 0
-
+        
         try:
-            with open(caminho, "r", encoding="utf-8", newline="") as ficheiro:
-                leitor= csv.reader(ficheiro, delimiter=",")
+            with open(caminho, "r", encoding="utf-8") as ficheiro:
+                leitor_csv= csv.reader(ficheiro)
+                next(leitor_csv)
+
+                for i in leitor_csv:
+                    nome=i[0] #coluna 0
+                    codigo=i[1]
+                    ano= int(i[2])
+                    valor=float(i[3])
+
+                    pais_procurar=""
+                    for n in paises:
+                        if n.get_nome()==nome:
+                            pais_procurar=n
+                            
+                    if pais_procurar=="":
+                        pais_procurar=Pais(nome, codigo)
+                        paises.append(pais_procurar)
+                    pais_procurar.adicionar_valor(indicador, ano, valor)
+
         except FileNotFoundError:
             print("Ficheiro não encontrado")
 
+    def carregar_datasets(self, paises):
+        self.ler_ficheiro("esperanca_vida.csv", "esperanca_vida", paises)
+        self.ler_ficheiro("despesa_saude.csv", "despesa", paises)
+        self.ler_ficheiro("medicos.csv", "medicos", paises)
+
+
+
     def listar_paises(self):
-        paises=[]
-        anterior=""
-        ficheiro = open(self.pasta + "esperanca_vida.csv", "r", encoding="utf-8")
-        ficheiro.readline()
+        paises = []
+        caminho = self.pasta + "esperanca_vida.csv"
 
-        for i in ficheiro: #linha
-            nome="" #nome começa no 0
-            for n in i: #letra a letra até que chega à vírgula e faz break
-                if n==",":
-                    break #se vir a vírgula para
-                nome=nome+n #construir o nome letra a letra do 0, até à vírgula
+        try:
+            with open(caminho, "r", encoding="utf-8") as ficheiro:
+                leitor_csv = csv.reader(ficheiro)
+                next(leitor_csv)  # ignora o cabeçalho
 
-            if nome != "" and nome != anterior:
-                paises.append(nome)
-                anterior=nome
+                for i in leitor_csv:
+                    if i:
+                        pais = i[0]
+                        if pais not in paises:
+                            paises.append(pais)
+
+        except OSError:
+            print("Ficheiro não encontrado.")
+            return paises
         
-        ficheiro.close()
+        paises.sort() #ordem alfabetica
 
-        for i in paises:
-            print(i)
+        for pais in paises:
+            print(pais)
+
         return paises
-
-
-
-
-
 
            
 

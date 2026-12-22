@@ -24,7 +24,7 @@ class Gestor:
                 print("""
 Escolha o indicador:
     1. Esperança de vida:
-    2. Despesas
+    2. Despesa
     3. Médicos """)
                 
                 opcao=int(input("Escolha um número de acordo com a opção que pretende aceder: "))
@@ -114,6 +114,8 @@ Escolha a relação entre o indicador e o objetivo:
                     if i.get_nome()==remover:
                         self.lista_metas.remove(i)
                         print("Meta removida")
+                        print("A lista agora é:")
+                        self.listar_metas()
                         input("Precione enter para continuar")
                         return
                 else:
@@ -136,7 +138,7 @@ Escolha a relação entre o indicador e o objetivo:
                 if i.get_nome() == mudar :
                     novo_nome=input("Insira o novo nome: ")
                     i.set_nome(novo_nome)
-                    novo_indicador=input("Insira o novo indicador: (Esperança de vida/ Despesas/ Médicos) ")
+                    novo_indicador=input("Insira o novo indicador: (Esperança de vida/ Despesa/ Médicos) ")
                     i.set_indicador(novo_indicador)
                     novo_valor=float(input("Insira o novo valor: "))
                     i.set_valor_objetivo(novo_valor)
@@ -155,43 +157,103 @@ Escolha a relação entre o indicador e o objetivo:
 
     def cumprir_meta(self):
         nome=input("Insira o nome da meta: ")
-        valor=float(input("Insira o valor para comparar: "))
+        ano=int(input("Insira o ano para comparar: "))
 
         for meta in self.lista_metas: #verifica as metas 1 a 1
             if meta.get_nome()==nome: #verifica se o nome está de acordo com o nome dado na variável aqui em cima
                 objetivo= float(meta.get_valor_objetivo()) #busca o valor no getter da meta e torna-o e decimal
                 relacao = meta.get_relacao() #busca a relação chamando pelo seu nome e atribuir lhe variável
 
-                if relacao == "maior":
-                    cumprida = valor > objetivo
-                    
 
-                elif relacao == "menor":
-                    cumprida = valor < objetivo
-                    
-
-                elif relacao == "menor ou igual":
-                    cumprida = valor <= objetivo
-                    
-
-                elif relacao == "maior ou igual":
-                    cumprida = valor >= objetivo
-                    
-
-                elif relacao =="igual":
-                    cumprida = valor == objetivo
-                    
+                #fazer a tradução, se a meta diz isto, procuro por isto:
+                if meta.get_indicador()=="Esperança de vida":
+                   chave ="esperanca_vida"
+                elif meta.get_indicador() == "Despesa":
+                    chave="despesa"
                 else:
-                    print("Relação inválida!")
-                    input("Precione enter para continuar ")
-                    return
-                if cumprida:
-                    print("Meta cumprida")
-                else:
-                    print("Meta não cumprida")
-                    input("Precione enter para continuar ")
-                    return
+                    chave="medicos"
 
+                for pais in self.lista_paises:
+                    valor= pais.get_valor(chave, ano)
+
+                    if valor != None: #há paises sem valores
+                        if relacao == "maior":
+                            cumprida = valor > objetivo
+                            
+
+                        elif relacao == "menor":
+                            cumprida = valor < objetivo
+                            
+
+                        elif relacao == "menor ou igual":
+                            cumprida = valor <= objetivo
+                            
+
+                        elif relacao == "maior ou igual":
+                            cumprida = valor >= objetivo
+                            
+
+                        elif relacao =="igual":
+                            cumprida = valor == objetivo
+                            
+                        else:
+                            print("Relação inválida!")
+                            input("Precione enter para continuar ")
+                            return
+                        if cumprida:
+                            print("Meta cumprida")
+                            print(pais, valor)
+                        else:
+                            print("Meta não cumprida")
+                input("Precione enter para continuar ")
+                return
+    def anos_cumprem_meta(self):
+        nome=input("Insira o nome da meta: ")
+        nome_pais=input("Insira o nome do país: ")
+
+        for i in self.lista_metas:
+            if i.get_nome()==nome:
+                objetivo=i.get_valor_objetivo()
+                relacao= i.get_relacao()
+
+                if i.get_indicador()=="Esperança de vida":
+                    chave ="esperanca_vida"
+                elif i.get_indicador() == "Despesa":
+                    chave="despesa"
+                else:
+                    chave="medicos"
+
+                for n in self.lista_paises:
+                    if n.get_nome() == nome_pais:
+                        for ano in range (1900, 2025):
+                            valor = n.get_valor(chave, ano)
+
+                            if valor != None:
+                                if relacao == "maior":
+                                    cumprida = valor > objetivo
+                                elif relacao == "menor":
+                                    cumprida = valor < objetivo
+                                elif relacao == "menor ou igual":
+                                    cumprida = valor <= objetivo
+                                elif relacao == "maior ou igual":
+                                    cumprida = valor >= objetivo
+                                else:
+                                    cumprida = valor == objetivo
+
+                                if cumprida:
+                                    print(ano, valor)
+
+                input("Precione enter para continuar ")
+                return
+
+        print("A meta não existe!")
+                
+    def listar_metas(self):
+        if len(self.lista_metas)==0:
+            print("Não há nenhuma meta para listar")
+        else:
+            for i in self.lista_metas:
+                print(i)
 
     def consultar_indicadores(self): #méodo para consultar os indicadores de um país
         print(" Consulta de indicadores ")
