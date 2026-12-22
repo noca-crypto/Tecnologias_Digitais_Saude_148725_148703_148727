@@ -11,7 +11,7 @@ class Gestor:
     def criar_meta(self):
        
         print("---Criação de uma meta de saúde---")
-        print("nota: O nome do país serve como nome da meta")
+        print("nota: O nome do país serve como nome da meta, ou pode usar outro nome (Ex: M1)")
 
         nome=input("Nome/Código do país: ")
         while nome=="": #ciclo que não deixa não preencher
@@ -60,7 +60,7 @@ Escolha a relação entre o indicador e o objetivo:
 3. Igual
 4. Maior ou igual
 5. Menor ou igual""")
-                opcao=int(input("Insira o número acima para a meta: "))
+                opcao=int(input("Insira o número correspondente para a meta: "))
                 if opcao==1:
                     relacao="maior"
 
@@ -148,16 +148,22 @@ Escolha a relação entre o indicador e o objetivo:
                     print("Novos valores: ")
                     print(i.get_nome(), i.get_indicador(), i.get_valor_objetivo(), i.get_relacao())
                     return
+                
+            print("Erro meta não existe") #está fora do for porque após verificar tudo é que dá erro.
+            return
+                
         except ValueError:
             print("Insira um valor válido!")
 
-        else:
-            print("Erro meta não existe!")
-            return
+        
 
     def cumprir_meta(self):
         nome=input("Insira o nome da meta: ")
         ano=int(input("Insira o ano para comparar: "))
+        if len(self.lista_metas)==0:
+            print("Não há nenhuma meta na lista")
+            input("precione enter para continuar ")
+            return
 
         for meta in self.lista_metas: #verifica as metas 1 a 1
             if meta.get_nome()==nome: #verifica se o nome está de acordo com o nome dado na variável aqui em cima
@@ -205,9 +211,15 @@ Escolha a relação entre o indicador e o objetivo:
                         
                 input("Precione enter para continuar ")
                 return
+            
     def anos_cumprem_meta(self):
         nome=input("Insira o nome da meta: ")
         nome_pais=input("Insira o nome do país: ")
+        if len(self.lista_metas)==0:
+            print("Não há nenhuma meta na lista.")
+            input("Precione enter para continuar ")
+            return
+
 
         for i in self.lista_metas:
             if i.get_nome()==nome:
