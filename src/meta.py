@@ -50,4 +50,4 @@ class Meta:
 Meta: {self.nome}
 Indicador: {self.indicador}
 Condição: {self.relacao} {self.valor_objetivo} """
-
+    

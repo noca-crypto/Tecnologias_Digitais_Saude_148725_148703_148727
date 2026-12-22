@@ -1,9 +1,11 @@
 #aqui é o menu do programa
 from gestor import Gestor
+from gestor_dados2 import GestorDados
+
 
 def main():
     gestor=Gestor() #os elifs só funcionam se chamar o gestor primeiro
-
+    gestor_dados=GestorDados("Ficheiros/data/")
     valido= True
 
     titulo="Plataforma de Monotorização de Indicadores de Saúde"
@@ -34,8 +36,8 @@ def main():
                 continue
 
             elif escolha==2: #listar países
-                continue
-
+                gestor_dados.listar_paises()
+                
             elif escolha==3: #consultar indicadores de um país
                 continue
 
